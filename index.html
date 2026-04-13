@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>D Twins Airport Hotel — Guest Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0a0a;
+    --bg-card: #141414;
+    --bg-card-hover: #1a1a1a;
+    --border: #222;
+    --border-light: #2a2a2a;
+    --gold: #c9a96e;
+    --gold-light: #e0c992;
+    --gold-dim: rgba(201,169,110,0.15);
+    --text-primary: #f0ece4;
+    --text-secondary: #8a8577;
+    --text-muted: #5a5650;
+    --green: #4a9e6d;
+    --red: #c45c5c;
+    --blue: #5c8ec4;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .container { max-width: 430px; margin: 0 auto; padding: 0 16px 60px; }
+
+  /* Icons */
+  .icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .icon svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-lg svg { width: 24px; height: 24px; }
+
+  /* Header */
+  .header { text-align: center; padding: 48px 0 32px; position: relative; }
+  .header::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 1px; background: var(--gold); }
+  .hotel-icon { width: 48px; height: 48px; margin: 0 auto 16px; border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-family: var(--font-display); font-size: 20px; font-weight: 600; animation: fadeDown 0.8s ease; }
+  .hotel-name { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: 0.05em; color: var(--text-primary); animation: fadeDown 0.8s ease 0.1s both; }
+  .hotel-sub { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-secondary); margin-top: 6px; font-weight: 300; animation: fadeDown 0.8s ease 0.2s both; }
+  .room-badge { display: inline-block; margin-top: 16px; padding: 6px 20px; border: 1px solid var(--gold-dim); border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--gold); letter-spacing: 0.1em; animation: fadeDown 0.8s ease 0.3s both; background: var(--gold-dim); }
+
+  /* Lang */
+  .lang-toggle { display: flex; justify-content: center; gap: 4px; margin: 28px auto 8px; background: var(--bg-card); border-radius: 100px; padding: 4px; width: fit-content; border: 1px solid var(--border); animation: fadeDown 0.8s ease 0.4s both; }
+  .lang-btn { padding: 8px 24px; border-radius: 100px; border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-body); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.05em; }
+  .lang-btn.active { background: var(--gold); color: var(--bg-primary); }
+
+  /* Sections */
+  .section { margin-top: 32px; animation: fadeUp 0.6s ease both; }
+  .section-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; padding-left: 4px; font-weight: 500; }
+
+  /* Cards */
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 10px; transition: all 0.3s ease; }
+  .card:active { transform: scale(0.98); }
+
+  /* WiFi */
+  .wifi-card { background: linear-gradient(135deg, #1a1816 0%, #141210 100%); border-color: var(--gold-dim); position: relative; overflow: hidden; }
+  .wifi-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%); pointer-events: none; }
+  .wifi-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .wifi-row:last-child { margin-bottom: 0; }
+  .wifi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); font-weight: 400; }
+  .wifi-value { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--gold-light); letter-spacing: 0.03em; }
+  .wifi-divider { height: 1px; background: var(--border-light); margin: 14px 0; }
+  .copy-btn { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 100px; border: 1px solid var(--gold-dim); background: rgba(201,169,110,0.08); color: var(--gold); font-family: var(--font-body); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.05em; }
+  .copy-btn:active { background: rgba(201,169,110,0.2); transform: scale(0.95); }
+  .copy-btn.copied { background: rgba(74,158,109,0.15); border-color: rgba(74,158,109,0.3); color: var(--green); }
+
+  /* Info Grid */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .info-tile { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; text-align: center; }
+  .info-tile .icon { color: var(--gold); margin-bottom: 8px; }
+  .info-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); margin-bottom: 4px; }
+  .info-value { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text-primary); }
+
+  /* Place Cards */
+  .place-card { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 8px; text-decoration: none; color: inherit; transition: all 0.3s ease; cursor: pointer; }
+  .place-card:active { background: var(--bg-card-hover); transform: scale(0.98); }
+  .place-icon-wrap { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--gold-dim); border-radius: 12px; flex-shrink: 0; color: var(--gold); }
+  .place-info { flex: 1; min-width: 0; }
+  .place-name { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .place-desc { font-size: 12px; color: var(--text-secondary); font-weight: 300; }
+  .place-distance { font-size: 11px; color: var(--text-muted); font-weight: 400; white-space: nowrap; text-align: right; line-height: 1.4; }
+  .dist-mode { display: flex; align-items: center; justify-content: flex-end; gap: 3px; font-size: 10px; color: var(--text-muted); opacity: 0.7; margin-top: 2px; }
+  .dist-mode svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Contact */
+  .contact-btn { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); font-size: 14px; font-weight: 400; cursor: pointer; transition: all 0.3s ease; width: 100%; margin-bottom: 8px; text-decoration: none; }
+  .contact-btn:active { transform: scale(0.98); background: var(--bg-card-hover); }
+  .contact-btn .btn-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .btn-whatsapp .btn-icon { background: rgba(37,211,102,0.12); color: #25d366; }
+  .btn-phone .btn-icon { background: rgba(92,142,196,0.12); color: var(--blue); }
+  .contact-btn .btn-text { flex: 1; text-align: left; }
+  .contact-btn .btn-sub { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 2px; font-weight: 300; }
+  .contact-btn .btn-arrow { color: var(--text-muted); font-size: 18px; }
+
+  /* Transport */
+  .transport-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .transport-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); font-size: 13px; font-weight: 400; cursor: pointer; text-decoration: none; transition: all 0.3s ease; }
+  .transport-btn:active { transform: scale(0.97); background: var(--bg-card-hover); }
+
+  /* Emergency */
+  .emergency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .emergency-card { padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-card); text-align: center; text-decoration: none; color: inherit; cursor: pointer; transition: all 0.3s ease; }
+  .emergency-card:active { transform: scale(0.97); }
+  .em-label { font-size: 11px; color: var(--text-secondary); display: block; margin-bottom: 2px; }
+  .em-number { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+
+  /* Footer */
+  .footer { text-align: center; padding: 40px 0 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  .footer-text { font-size: 11px; color: var(--text-muted); letter-spacing: 0.1em; line-height: 1.6; }
+  .footer-brand { font-family: var(--font-display); font-size: 14px; color: var(--gold); margin-bottom: 4px; font-weight: 500; }
+
+  /* Animations */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--gold); color: var(--bg-primary); padding: 12px 24px; border-radius: 100px; font-size: 13px; font-weight: 500; z-index: 1000; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Language visibility */
+  [data-lang="en"] { display: none; }
+  body.en [data-lang="en"] { display: block; }
+  body.en [data-lang="tr"] { display: none; }
+  span[data-lang="en"] { display: none; }
+  body.en span[data-lang="en"] { display: inline; }
+  body.en span[data-lang="tr"] { display: none; }
+  span[data-lang="tr"] { display: inline; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="hotel-icon">D</div>
+    <div class="hotel-name">D Twins Airport Hotel</div>
+    <div class="hotel-sub">Arnavutköy, İstanbul</div>
+    <div class="room-badge">
+      <span data-lang="tr">Oda 206</span>
+      <span data-lang="en">Room 206</span>
+    </div>
+  </div>
+
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('tr')">Türkçe</button>
+    <button class="lang-btn" onclick="setLang('en')">English</button>
+  </div>
+
+  <!-- WIFI -->
+  <div class="section">
+    <div class="section-label">
+      <span data-lang="tr">Kablosuz İnternet</span>
+      <span data-lang="en">WiFi Connection</span>
+    </div>
+    <div class="card wifi-card">
+      <div class="wifi-row">
+        <div>
+          <div class="wifi-label"><span data-lang="tr">Ağ Adı</span><span data-lang="en">Network</span></div>
+          <div class="wifi-value">D TWINS HOTEL</div>
+        </div>
+        <span class="icon icon-lg" style="color: var(--gold);"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg></span>
+      </div>
+      <div class="wifi-divider"></div>
+      <div class="wifi-row">
+        <div>
+          <div class="wifi-label"><span data-lang="tr">Şifre</span><span data-lang="en">Password</span></div>
+          <div class="wifi-value">Twins2025</div>
+        </div>
+        <button class="copy-btn" onclick="copyWifi(this)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          <span data-lang="tr">Kopyala</span><span data-lang="en">Copy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="section">
+    <div class="section-label"><span data-lang="tr">Otel Bilgileri</span><span data-lang="en">Hotel Info</span></div>
+    <div class="info-grid">
+      <div class="info-tile">
+        <span class="icon icon-lg"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+        <div class="info-title">Check-in</div>
+        <div class="info-value">14:00</div>
+      </div>
+      <div class="info-tile">
+        <span class="icon icon-lg"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        <div class="info-title">Check-out</div>
+        <div class="info-value">10:00</div>
+      </div>
+      <div class="info-tile">
+        <span class="icon icon-lg"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>
+        <div class="info-title"><span data-lang="tr">Kahvaltı</span><span data-lang="en">Breakfast</span></div>
+        <div class="info-value">07–11</div>
+      </div>
+      <div class="info-tile">
+        <span class="icon icon-lg"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="18" rx="2"/><path d="M1 9h22"/><path d="M1 15h22"/><path d="M12 3v18"/></svg></span>
+        <div class="info-title"><span data-lang="tr">Vale Park</span><span data-lang="en">Valet</span></div>
+        <div class="info-value"><span data-lang="tr">Ücretsiz</span><span data-lang="en">Free</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEARBY -->
+  <div class="section">
+    <div class="section-label"><span data-lang="tr">Yakınlardaki Mekanlar</span><span data-lang="en">Nearby Places</span></div>
+
+    <a class="place-card" href="https://maps.google.com/?q=Botanik+Cafe+Restaurant+Fatih+Cd+Arnavutk%C3%B6y" target="_blank">
+      <div class="place-icon-wrap"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/></svg></span></div>
+      <div class="place-info">
+        <div class="place-name">Botanik Cafe & Restaurant</div>
+        <div class="place-desc"><span data-lang="tr">Kahvaltı, kahve, yemek — 4.7 ★</span><span data-lang="en">Breakfast, coffee, meals — 4.7 ★</span></div>
+      </div>
+      <div class="place-distance">
+        <span data-lang="tr">1 dk</span><span data-lang="en">1 min</span>
+        <div class="dist-mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M7 20h10"/><path d="M10 20V8h4v12"/></svg><span data-lang="tr">yürüyerek</span><span data-lang="en">walking</span></div>
+      </div>
+    </a>
+
+    <a class="place-card" href="https://maps.google.com/?q=Mikel+Coffee+Company+Ta%C5%9Foluk+Arnavutk%C3%B6y" target="_blank">
+      <div class="place-icon-wrap"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 110 8h-1"/><path d="M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"/><path d="M6 2v2"/><path d="M10 2v2"/></svg></span></div>
+      <div class="place-info">
+        <div class="place-name">Mikel Coffee Company</div>
+        <div class="place-desc"><span data-lang="tr">Özel kahveler, atıştırmalık — 4.8 ★</span><span data-lang="en">Specialty coffee, snacks — 4.8 ★</span></div>
+      </div>
+      <div class="place-distance">
+        <span data-lang="tr">5 dk</span><span data-lang="en">5 min</span>
+        <div class="dist-mode"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-lang="tr">araçla</span><span data-lang="en">by car</span></div>
+      </div>
+    </a>
+
+    <a class="place-card" href="https://maps.google.com/?q=Ahval+Restoran+Arnavutk%C3%B6y" target="_blank">
+      <div class="place-icon-wrap"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></span></div>
+      <div class="place-info">
+        <div class="place-name">Ahval Restoran</div>
+        <div class="place-desc"><span data-lang="tr">Ev yemekleri, MasterChef yarışmacısı — 4.4 ★</span><span data-lang="en">Home-style Turkish cuisine — 4.4 ★</span></div>
+      </div>
+      <div class="place-distance">
+        <span data-lang="tr">8 dk</span><span data-lang="en">8 min</span>
+        <div class="dist-mode"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-lang="tr">araçla</span><span data-lang="en">by car</span></div>
+      </div>
+    </a>
+
+    <a class="place-card" href="https://maps.google.com/?q=Kocatepe+S%C3%BCpermarket+Fatih+Cd+Arnavutk%C3%B6y" target="_blank">
+      <div class="place-icon-wrap"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 002 1.58h9.78a2 2 0 001.95-1.57l1.65-7.43H5.12"/></svg></span></div>
+      <div class="place-info">
+        <div class="place-name">Kocatepe Süpermarket</div>
+        <div class="place-desc"><span data-lang="tr">Günlük ihtiyaçlar, taze ürünler — 4.0 ★</span><span data-lang="en">Daily essentials, fresh produce — 4.0 ★</span></div>
+      </div>
+      <div class="place-distance">
+        <span data-lang="tr">1 dk</span><span data-lang="en">1 min</span>
+        <div class="dist-mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M7 20h10"/><path d="M10 20V8h4v12"/></svg><span data-lang="tr">yürüyerek</span><span data-lang="en">walking</span></div>
+      </div>
+    </a>
+
+    <a class="place-card" href="https://maps.google.com/?q=Paland%C3%B6ken+Eczanesi+Ta%C5%9Foluk+Arnavutk%C3%B6y" target="_blank">
+      <div class="place-icon-wrap"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M2 12h20"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg></span></div>
+      <div class="place-info">
+        <div class="place-name">Palandöken Eczanesi</div>
+        <div class="place-desc"><span data-lang="tr">Taşoluk — 4.6 ★ — Pzt-Cmt 09-19</span><span data-lang="en">Taşoluk — 4.6 ★ — Mon-Sat 9AM-7PM</span></div>
+      </div>
+      <div class="place-distance">
+        <span data-lang="tr">5 dk</span><span data-lang="en">5 min</span>
+        <div class="dist-mode"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-lang="tr">araçla</span><span data-lang="en">by car</span></div>
+      </div>
+    </a>
+
+    <a class="place-card" href="https://maps.google.com/?q=Yap%C4%B1+Kredi+ATM+%C4%B0stanbul+Havaliman%C4%B1" target="_blank">
+      <div class="place-icon-wrap"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span></div>
+      <div class="place-info">
+        <div class="place-name">Yapı Kredi ATM</div>
+        <div class="place-desc"><span data-lang="tr">İstanbul Havalimanı — 7/24</span><span data-lang="en">Istanbul Airport — 24/7</span></div>
+      </div>
+      <div class="place-distance">
+        <span data-lang="tr">10 dk</span><span data-lang="en">10 min</span>
+        <div class="dist-mode"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-lang="tr">araçla</span><span data-lang="en">by car</span></div>
+      </div>
+    </a>
+  </div>
+
+  <!-- TRANSPORT -->
+  <div class="section">
+    <div class="section-label"><span data-lang="tr">Ulaşım</span><span data-lang="en">Getting Around</span></div>
+
+    <div class="card" style="margin-bottom: 10px;">
+      <div class="wifi-row">
+        <div>
+          <div class="wifi-label"><span data-lang="tr">Metro İstasyonu</span><span data-lang="en">Metro Station</span></div>
+          <div class="wifi-value" style="font-size: 17px;">Taşoluk</div>
+        </div>
+        <div class="place-distance" style="font-size: 12px;">
+          <span data-lang="tr">~5 dk</span><span data-lang="en">~5 min</span>
+          <div class="dist-mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M7 20h10"/><path d="M10 20V8h4v12"/></svg><span data-lang="tr">yürüyerek</span><span data-lang="en">walking</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 10px;">
+      <div class="wifi-row">
+        <div>
+          <div class="wifi-label"><span data-lang="tr">Havalimanına Mesafe</span><span data-lang="en">Airport Distance</span></div>
+          <div class="wifi-value" style="font-size: 17px;">~10 dk</div>
+        </div>
+        <div class="place-distance" style="font-size: 12px;">
+          <div class="dist-mode"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-lang="tr">araçla</span><span data-lang="en">by car</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transport-row">
+      <a class="transport-btn" href="https://www.uber.com" target="_blank">
+        <span class="icon" style="color:var(--text-secondary)"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+        Uber
+      </a>
+      <a class="transport-btn" href="https://www.bitaksi.com" target="_blank">
+        <span class="icon" style="color:var(--text-secondary)"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+        BiTaksi
+      </a>
+    </div>
+
+    <a class="transport-btn" href="https://maps.google.com/?q=D+Twins+Airport+Hotel+Arnavutköy+İstanbul" target="_blank" style="display:flex;text-decoration:none;color:inherit;margin-bottom:8px;">
+      <span class="icon" style="color:var(--text-secondary)"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span><span data-lang="tr">Google Maps'te Aç</span><span data-lang="en">Open in Google Maps</span></span>
+    </a>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="section-label"><span data-lang="tr">İletişim</span><span data-lang="en">Contact</span></div>
+
+    <a class="contact-btn btn-whatsapp" href="https://wa.me/905428027879" target="_blank">
+      <div class="btn-icon"><span class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></span></div>
+      <div class="btn-text">
+        <span data-lang="tr">WhatsApp ile Yazın</span><span data-lang="en">Message on WhatsApp</span>
+        <span class="btn-sub"><span data-lang="tr">Resepsiyon — 7/24</span><span data-lang="en">Reception — 24/7</span></span>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+    <a class="contact-btn btn-phone" href="tel:+905428027879">
+      <div class="btn-icon"><span class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z"/></svg></span></div>
+      <div class="btn-text">
+        <span data-lang="tr">Resepsiyonu Ara</span><span data-lang="en">Call Reception</span>
+        <span class="btn-sub">0542 802 78 79</span>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+  </div>
+
+  <!-- EMERGENCY -->
+  <div class="section">
+    <div class="section-label"><span data-lang="tr">Acil Durumlar</span><span data-lang="en">Emergency</span></div>
+    <div class="emergency-grid">
+      <a class="emergency-card" href="tel:112">
+        <span class="icon icon-lg" style="color:var(--red);margin-bottom:6px;"><svg viewBox="0 0 24 24"><path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+        <span class="em-label"><span data-lang="tr">Acil Durum</span><span data-lang="en">Emergency</span></span>
+        <span class="em-number">112</span>
+      </a>
+      <a class="emergency-card" href="tel:+905428027879">
+        <span class="icon icon-lg" style="color:var(--gold);margin-bottom:6px;"><svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/><path d="M1 21h22"/><path d="M9 7h1"/><path d="M9 11h1"/><path d="M14 7h1"/><path d="M14 11h1"/><path d="M10 15h4v6h-4z"/></svg></span>
+        <span class="em-label"><span data-lang="tr">Resepsiyon</span><span data-lang="en">Reception</span></span>
+        <span class="em-number">0542 802 78 79</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">D Twins Airport Hotel</div>
+    <div class="footer-text">Mareşal Fevzi Çakmak Mah. Fatih Cd. No:403<br>Arnavutköy, İstanbul</div>
+    <div class="footer-text" style="margin-top:12px;font-size:10px;color:var(--text-muted);">
+      <span data-lang="tr">Dijital Pilot tarafından hazırlanmıştır</span><span data-lang="en">Crafted by Dijital Pilot</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function setLang(lang) {
+  document.body.className = lang === 'en' ? 'en' : '';
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active',
+      (lang === 'tr' && btn.textContent === 'Türkçe') ||
+      (lang === 'en' && btn.textContent === 'English')
+    );
+  });
+}
+
+function copyWifi(btn) {
+  const pw = 'Twins2025';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(pw).then(() => showCopied(btn));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = pw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showCopied(btn);
+  }
+}
+
+function showCopied(btn) {
+  btn.classList.add('copied');
+  const spans = btn.querySelectorAll('span');
+  spans.forEach(s => {
+    if (s.dataset.lang === 'tr') s.textContent = 'Kopyalandı ✓';
+    if (s.dataset.lang === 'en') s.textContent = 'Copied ✓';
+  });
+  showToast(document.body.classList.contains('en') ? 'Password copied!' : 'Şifre kopyalandı!');
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    spans.forEach(s => {
+      if (s.dataset.lang === 'tr') s.textContent = 'Kopyala';
+      if (s.dataset.lang === 'en') s.textContent = 'Copy';
+    });
+  }, 2000);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
